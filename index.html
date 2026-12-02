@@ -11,7 +11,8 @@
 
 <title>Acompanhamento e Aniversariantes - TV</title>
 
-<!-- BIBLIOTECA CHART.JS -->
+<!-- FONTES E BIBLIOTECA CHART.JS -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <style>
@@ -26,6 +27,15 @@
     --amarelo: #ffb703;
     --cinza-texto: #8892b0;
     --branco: #f8f9fa;
+
+    /* Variáveis do tema de Aniversariantes */
+    --aniv-bg: #071230;
+    --aniv-surf: #10265A;
+    --aniv-line: #2F4F9A;
+    --aniv-tx: #F4F7FF;
+    --aniv-mut: #A9BCE6;
+    --aniv-gold: #F5C451;
+    --aniv-snow: #EAF3FF;
 }
 
 * { box-sizing: border-box; }
@@ -338,7 +348,7 @@ html, body {
 }
 
 /* ==========================================
-   ESTILOS - TELA 2 & TELA 3 (ANIVERSARIANTES)
+   ESTILOS - TELA 2 (INTRO ANIVERSARIANTES)
    ========================================== */
 .intro-aniversarios {
     display: flex;
@@ -397,6 +407,287 @@ html, body {
 @keyframes subir {
     0% { transform: translateY(0) rotate(0deg); opacity: 0.5; }
     100% { transform: translateY(-1000px) rotate(20deg); opacity: 0; }
+}
+
+/* ==========================================
+   ESTILOS - TELA 3 (ANIVERSARIANTES DO MÊS - NOVO LAYOUT)
+   ========================================== */
+#tela3.tela {
+    padding: 0;
+    justify-content: flex-start;
+    align-items: stretch;
+    color: var(--aniv-tx);
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+    background: radial-gradient(ellipse 80% 50% at 50% -5%, #28509B 0%, transparent 70%) fixed,
+                linear-gradient(#0B1D45, #071230 70%) fixed,
+                var(--aniv-bg);
+}
+
+#tela3 .aniv-sky,
+#tela3 .aniv-snow {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+#tela3 .aniv-sky i {
+    position: absolute;
+    border-radius: 50%;
+    background: #fff;
+    animation: anivTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes anivTwinkle {
+    0%, 100% { opacity: .25; }
+    50% { opacity: 1; }
+}
+
+#tela3 .aniv-snow {
+    z-index: 4;
+}
+
+#tela3 .aniv-snow i {
+    position: absolute;
+    top: 0;
+    border-radius: 50%;
+    background: #fff;
+    animation: anivSnowfall linear infinite;
+}
+
+@keyframes anivSnowfall {
+    0% { transform: translate(0, -6vh); }
+    50% { transform: translate(var(--x), 50vh); }
+    100% { transform: translate(0, 108vh); }
+}
+
+#tela3 .aniv-drift {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 80px;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .92;
+    background: radial-gradient(ellipse 22% 55px at 6% 100%, var(--aniv-snow) 94%, transparent 96%),
+                radial-gradient(ellipse 26% 42px at 30% 100%, #D5E6FF 94%, transparent 96%),
+                radial-gradient(ellipse 24% 58px at 55% 100%, var(--aniv-snow) 94%, transparent 96%),
+                radial-gradient(ellipse 26% 44px at 80% 100%, #D5E6FF 94%, transparent 96%),
+                radial-gradient(ellipse 20% 52px at 99% 100%, var(--aniv-snow) 94%, transparent 96%);
+}
+
+#tela3 .aniv-lights {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#tela3 .aniv-sw {
+    position: absolute;
+    top: 0;
+    height: 44px;
+    border-bottom: 2px solid #3E5CA6;
+    border-radius: 0 0 50% 50%/0 0 100% 100%;
+}
+
+#tela3 .aniv-sw i {
+    position: absolute;
+    display: block;
+    width: 11px;
+    height: 17px;
+    margin-left: -5px;
+    border-radius: 50% 50% 55% 55%;
+    background: var(--c);
+    box-shadow: 0 0 12px 3px var(--c);
+    animation: anivBlink 2.4s ease-in-out infinite;
+}
+
+@keyframes anivBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .3; }
+}
+
+#tela3 .aniv-main {
+    position: relative;
+    z-index: 2;
+    max-width: 1240px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px 105px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow-y: auto;
+}
+
+#tela3 .aniv-header {
+    text-align: center;
+    margin: 26px 0 28px;
+}
+
+#tela3 .aniv-header h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 0 0 10px;
+    letter-spacing: -.01em;
+    background: linear-gradient(180deg, #FFF0BD, var(--aniv-gold) 70%, #D9A02B);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: var(--aniv-gold);
+}
+
+#tela3 .aniv-header h1 .e {
+    -webkit-text-fill-color: initial;
+    font-size: .85em;
+}
+
+#tela3 .aniv-header p {
+    margin: 0;
+    color: var(--aniv-mut);
+    font-size: 1.1rem;
+}
+
+#tela3 .aniv-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+}
+
+#tela3 .aniv-card {
+    position: relative;
+    flex: 0 1 275px;
+    text-align: center;
+    padding: 38px 22px 28px;
+    border-radius: 22px;
+    background: linear-gradient(180deg, #143069, var(--aniv-surf));
+    border: 1px solid #3A5CAD;
+    box-shadow: 0 10px 30px rgba(2, 8, 28, .45);
+    transition: transform .2s ease;
+}
+
+#tela3 .aniv-card:hover {
+    transform: translateY(-8px);
+}
+
+#tela3 .aniv-card::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 14px;
+    right: 14px;
+    height: 15px;
+    background: radial-gradient(circle at 11px 0, var(--aniv-snow) 10px, transparent 11px) 0 0/22px 15px repeat-x;
+}
+
+#tela3 .aniv-ph {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    padding: 5px;
+    background: conic-gradient(#E5484D, var(--aniv-gold), #3DBE8B, #E5484D);
+}
+
+#tela3 .aniv-ph img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    border: 4px solid var(--aniv-surf);
+    background-color: #222;
+}
+
+#tela3 .aniv-ph::after {
+    content: '\1F381';
+    position: absolute;
+    right: -8px;
+    top: -6px;
+    font-size: 2rem;
+    animation: anivPop 1.8s ease-in-out infinite;
+}
+
+@keyframes anivPop {
+    0%, 100% { transform: scale(1) rotate(-10deg); }
+    50% { transform: scale(1.2) rotate(12deg); }
+}
+
+#tela3 .aniv-card h2 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    margin: 0 0 12px;
+    color: var(--aniv-tx);
+}
+
+#tela3 .aniv-d {
+    display: inline-block;
+    margin: 0;
+    padding: 4px 14px;
+    border: 1px solid var(--aniv-gold);
+    border-radius: 99px;
+    color: var(--aniv-gold);
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+#tela3 .aniv-d::before {
+    content: '\1F382  ';
+}
+
+#tela3 .aniv-vazio {
+    text-align: center;
+    color: var(--aniv-mut);
+    font-size: 1.2rem;
+    padding: 24px;
+    background: rgba(16, 38, 90, 0.75);
+    border: 1px solid var(--aniv-line);
+    border-radius: 18px;
+}
+
+#tela3 .aniv-footer {
+    text-align: center;
+    margin: 32px auto 0;
+    max-width: 640px;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+    line-height: 1.4;
+    color: var(--aniv-tx);
+}
+
+#tela3 .aniv-footer::before {
+    content: '\1F384 \2728 \1F381';
+    display: block;
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+    animation: anivBob 1.8s ease-in-out infinite;
+}
+
+@keyframes anivBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #tela3 *, #tela3 *::before, #tela3 *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    #tela3 .aniv-snow {
+        display: none;
+    }
 }
 
 /* ==========================================
@@ -488,135 +779,6 @@ html, body {
     border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
-.aniversariantes-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    width: 100%;
-    background: linear-gradient(135deg, #0d1b2a 0%, #1b263b 100%);
-    border-radius: 24px;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid rgba(255,255,255,0.1);
-    padding: 20px;
-}
-
-.aniversariantes-container {
-    max-width: 1400px;
-    margin: auto;
-    width: 100%;
-    background: rgba(17, 34, 64, 0.9);
-    backdrop-filter: blur(10px);
-    border-radius: 24px;
-    padding: 25px 35px;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.6);
-    border: 1px solid rgba(255,255,255,0.1);
-    z-index: 2;
-    animation: pulseContainer 3s infinite ease-in-out;
-    display: flex;
-    flex-direction: column;
-    max-height: 90vh;
-}
-
-@keyframes pulseContainer {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-}
-
-.aniversariantes-header {
-    text-align: center;
-    background: linear-gradient(90deg, #e63946, #d62828);
-    color: white;
-    padding: 16px;
-    border-radius: 14px;
-    margin-bottom: 20px;
-    font-size: clamp(24px, 2.8vw, 38px);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    box-shadow: 0 4px 20px rgba(230,57,70,0.4);
-    flex-shrink: 0;
-}
-
-.grid-meses {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    flex-grow: 1;
-    overflow: hidden;
-}
-
-.card-mes {
-    background: rgba(0,0,0,0.25);
-    border-radius: 16px;
-    overflow: hidden;
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    border: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-.card-mes-topo {
-    padding: 12px;
-    text-align: center;
-    color: var(--amarelo);
-    font-weight: bold;
-    font-size: clamp(16px, 1.4vw, 22px);
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.05);
-    letter-spacing: 1.5px;
-    flex-shrink: 0;
-}
-
-.card-mes-corpo {
-    padding: 15px 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    flex-grow: 1;
-    overflow: hidden;
-}
-
-.aniversariante-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 20px;
-    background: rgba(255,255,255,0.04);
-    border-radius: 14px;
-    font-size: clamp(16px, 1.5vw, 24px);
-    transition: transform 0.3s ease, background 0.3s ease;
-}
-
-.aniversariante-item:hover {
-    background: rgba(255,255,255,0.09);
-    transform: translateX(5px);
-}
-
-.aniversariante-info {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-}
-
-.aniversariante-foto {
-    width: clamp(45px, 4vw, 60px);
-    height: clamp(45px, 4vw, 60px);
-    border-radius: 50%;
-    object-fit: cover;
-    border: 3px solid var(--cyan);
-    background-color: #222;
-    flex-shrink: 0;
-}
-
-.aniversariante-item .nome { font-weight: 600; color: var(--branco); }
-.aniversariante-item .dia { color: var(--cyan); font-weight: bold; white-space: nowrap; }
-
 /* ==========================================
    ESTILOS - TELA TEMA AUTOMÁTICO DO MÊS
    ========================================== */
@@ -658,6 +820,11 @@ html, body {
     align-items: center;
     gap: 25px;
     animation: pulseContainer 3.5s infinite ease-in-out;
+}
+
+@keyframes pulseContainer {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
 }
 
 .tema-mes-titulo {
@@ -789,21 +956,23 @@ html, body {
         </div>
     </div>
 
-    <!-- TELA 3: LISTA ANIVERSARIANTES -->
+    <!-- TELA 3: ANIVERSARIANTES DO MÊS -->
     <div class="tela" id="tela3">
-        <div class="aniversariantes-wrapper">
-            <div class="balao" style="left: 15%; background: #3a86ff; animation-delay: 0.8s;"></div>
-            <div class="balao" style="left: 35%; background: #ffb703; animation-delay: 2.2s;"></div>
-            <div class="balao" style="left: 55%; background: #e63946; animation-delay: 0.3s;"></div>
-            <div class="balao" style="left: 80%; background: #00f5d4; animation-delay: 1.7s;"></div>
+        <div class="aniv-sky" id="anivSky" aria-hidden="true"></div>
+        <div class="aniv-drift" aria-hidden="true"></div>
+        <div class="aniv-lights" id="anivLights" aria-hidden="true"></div>
+        <div class="aniv-snow" id="anivSnow" aria-hidden="true"></div>
 
-            <div class="aniversariantes-container">
-                <div class="aniversariantes-header">
-                    🎂 Aniversariantes do Mês
-                </div>
-                <div class="grid-meses" id="gridAniversariantes"></div>
-            </div>
-        </div>
+        <main class="aniv-main">
+            <header class="aniv-header">
+                <h1><span class="e">🎄</span> Aniversariantes do mês <span class="e">✨</span></h1>
+                <p id="anivSubtituloMes">Um brinde a quem faz o nosso ano!</p>
+            </header>
+
+            <section class="aniv-grid" id="gridAniversariantes"></section>
+
+            <footer class="aniv-footer">Que este novo ciclo traga muita saúde, alegria e conquistas. Parabéns a todos!</footer>
+        </main>
     </div>
 
     <!-- TELA FINAL: TEMA AUTOMÁTICO DO MÊS -->
@@ -1292,13 +1461,79 @@ function atualizarData() {
     document.getElementById("textoMesAniversario").innerText = `🎈 Um feliz aniversário a todos os nascidos em ${mesNome.toUpperCase()}!`;
 }
 
+function montarCenarioTela3() {
+    const pal = ['#E5484D', '#F5C451', '#3DBE8B', '#7FB2FF'];
+    const R = Math.random;
+    const L = document.getElementById('anivLights');
+    const S = document.getElementById('anivSnow');
+    const SKY = document.getElementById('anivSky');
+
+    if (!L || !S || !SKY) return;
+
+    L.innerHTML = '';
+    S.innerHTML = '';
+    SKY.innerHTML = '';
+
+    let k = 0;
+    const n = Math.max(2, Math.round((window.innerWidth || 1280) / 280));
+
+    for (let q = 0; q < n; q++) {
+        const sw = document.createElement('div');
+        sw.className = 'aniv-sw';
+        sw.style.width = (100 / n) + '%';
+        sw.style.left = (q * 100 / n) + '%';
+
+        [.14, .38, .62, .86].forEach(function(t) {
+            const b = document.createElement('i');
+            b.style.left = (t * 100) + '%';
+            b.style.top = (44 * Math.sqrt(1 - Math.pow(2 * t - 1, 2))) + 'px';
+            b.style.setProperty('--c', pal[k % 4]);
+            b.style.animationDelay = (-(k % 4) * .6) + 's';
+            k++;
+            sw.appendChild(b);
+        });
+        L.appendChild(sw);
+    }
+
+    for (let i = 0; i < 45; i++) {
+        const e = document.createElement('i');
+        const z = 1 + R() * 2;
+        e.style.cssText = 'left:' + R() * 100 + '%;top:' + R() * 65 + '%;width:' + z + 'px;height:' + z + 'px;animation-delay:' + (-R() * 3) + 's;animation-duration:' + (2 + R() * 3) + 's';
+        SKY.appendChild(e);
+    }
+
+    for (let i = 0; i < 55; i++) {
+        const e = document.createElement('i');
+        const f = 3 + R() * 5;
+        e.style.cssText = 'left:' + R() * 100 + '%;width:' + f + 'px;height:' + f + 'px;opacity:' + (.5 + R() * .5) + ';--x:' + ((R() - .5) * 70) + 'px;animation-duration:' + (9 + R() * 10) + 's;animation-delay:' + (-R() * 18) + 's';
+        S.appendChild(e);
+    }
+}
+
+function formatarDataPorExtenso(diaMes) {
+    const partes = diaMes.split("/");
+    const diaNum = String(parseInt(partes[0], 10)).padStart(2, "0");
+    const mesIndex = parseInt(partes[1], 10) - 1;
+    const meses = [
+        "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+        "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
+    ];
+    return `${diaNum} de ${meses[mesIndex] || partes[1]}`;
+}
+
 function montarAniversariantes() {
     const grid = document.getElementById("gridAniversariantes");
+    const subtitulo = document.getElementById("anivSubtituloMes");
     grid.innerHTML = "";
 
     const hoje = new Date();
     const mesAtualString = String(hoje.getMonth() + 1).padStart(2, "0");
-    const mesNome = hoje.toLocaleString("pt-BR", { month: "long" }).toUpperCase();
+    const mesNome = hoje.toLocaleString("pt-BR", { month: "long" });
+    const mesCapitalizado = mesNome.charAt(0).toUpperCase() + mesNome.slice(1);
+
+    if (subtitulo) {
+        subtitulo.textContent = `${mesCapitalizado} · um brinde a quem faz o nosso ano!`;
+    }
 
     const doMes = listaAniversariantes.filter(p => {
         if (!p.dia || !p.dia.includes("/")) return false;
@@ -1308,31 +1543,28 @@ function montarAniversariantes() {
 
     doMes.sort((a, b) => parseInt(a.dia.split("/")[0], 10) - parseInt(b.dia.split("/")[0], 10));
 
-    const card = document.createElement("div");
-    card.className = "card-mes";
+    if (doMes.length === 0) {
+        grid.innerHTML = `<div class="aniv-vazio">Nenhum aniversariante neste mês.</div>`;
+        return;
+    }
 
-    let htmlItens = "";
     doMes.forEach(p => {
         const urlFoto = (p.foto && p.foto.trim() !== "") ? p.foto : FOTO_PADRAO;
-        htmlItens += `
-            <div class="aniversariante-item">
-                <div class="aniversariante-info">
-                    <img src="${urlFoto}" class="aniversariante-foto" alt="${p.nome}" onerror="this.src='${FOTO_PADRAO}'">
-                    <span class="nome">${p.nome}</span>
-                </div>
-                <span class="dia">${p.dia}</span>
+        const dataFormatada = formatarDataPorExtenso(p.dia);
+        const nomeLimpo = p.nome.trim();
+
+        const card = document.createElement("article");
+        card.className = "aniv-card";
+        card.innerHTML = `
+            <div class="aniv-ph">
+                <img src="${urlFoto}" alt="Foto de ${nomeLimpo}" onerror="this.src='${FOTO_PADRAO}'">
             </div>
+            <h2>${nomeLimpo}</h2>
+            <p class="aniv-d">${dataFormatada}</p>
         `;
+
+        grid.appendChild(card);
     });
-
-    card.innerHTML = `
-        <div class="card-mes-topo">${mesNome}</div>
-        <div class="card-mes-corpo">
-            ${htmlItens || "<p style='text-align:center;color:var(--cinza-texto);padding:20px;'>Nenhum aniversariante neste mês.</p>"}
-        </div>
-    `;
-
-    grid.appendChild(card);
 }
 
 function telaCheia() {
@@ -1354,6 +1586,7 @@ setInterval(() => {
 function init() {
     atualizarData();
     renderizarTela1();
+    montarCenarioTela3();
     montarAniversariantes();
     gerarTelasImagens();
     configurarTemaAutomaticoMes();
