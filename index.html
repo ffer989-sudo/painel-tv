@@ -410,12 +410,12 @@ html, body {
 }
 
 /* ==========================================
-   ESTILOS - TELA 3 (ANIVERSARIANTES DO MÊS - NOVO LAYOUT)
+   ESTILOS - TELA 3 (ANIVERSARIANTES DO MÊS)
    ========================================== */
 #tela3.tela {
     padding: 0;
-    justify-content: flex-start;
-    align-items: stretch;
+    justify-content: center;
+    align-items: center;
     color: var(--aniv-tx);
     font-family: 'Nunito Sans', system-ui, sans-serif;
     background: radial-gradient(ellipse 80% 50% at 50% -5%, #28509B 0%, transparent 70%) fixed,
@@ -424,7 +424,8 @@ html, body {
 }
 
 #tela3 .aniv-sky,
-#tela3 .aniv-snow {
+#tela3 .aniv-snow,
+#tela3 .aniv-balloons {
     position: absolute;
     inset: 0;
     overflow: hidden;
@@ -462,12 +463,45 @@ html, body {
     100% { transform: translate(0, 108vh); }
 }
 
+#tela3 .aniv-balloons {
+    z-index: 4;
+}
+
+#tela3 .aniv-balloon {
+    position: absolute;
+    bottom: -95px;
+    width: var(--w, 42px);
+    height: var(--h, 54px);
+    border-radius: 50% 50% 46% 46% / 44% 44% 56% 56%;
+    background: var(--bc, #E5484D);
+    opacity: .65;
+    box-shadow: inset -6px -8px 14px rgba(0, 0, 0, .22), 0 6px 16px rgba(0, 0, 0, .25);
+    animation: anivBalloonRise linear infinite;
+}
+
+#tela3 .aniv-balloon::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 100%;
+    width: 1px;
+    height: 36px;
+    background: rgba(255, 255, 255, .38);
+    transform: translateX(-50%);
+}
+
+@keyframes anivBalloonRise {
+    0% { transform: translate(0, 0) rotate(-4deg); opacity: .65; }
+    50% { transform: translate(var(--x, 20px), -55vh) rotate(5deg); opacity: .7; }
+    100% { transform: translate(0, -115vh) rotate(-4deg); opacity: 0; }
+}
+
 #tela3 .aniv-drift {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    height: 80px;
+    height: 70px;
     z-index: 0;
     pointer-events: none;
     opacity: .92;
@@ -483,7 +517,7 @@ html, body {
     top: 0;
     left: 0;
     right: 0;
-    height: 60px;
+    height: 54px;
     z-index: 3;
     pointer-events: none;
 }
@@ -491,7 +525,7 @@ html, body {
 #tela3 .aniv-sw {
     position: absolute;
     top: 0;
-    height: 44px;
+    height: 40px;
     border-bottom: 2px solid #3E5CA6;
     border-radius: 0 0 50% 50%/0 0 100% 100%;
 }
@@ -516,27 +550,30 @@ html, body {
 #tela3 .aniv-main {
     position: relative;
     z-index: 2;
-    max-width: 1240px;
+    max-width: 1680px;
     width: 100%;
-    margin: 0 auto;
-    padding: 28px 20px 105px;
     height: 100%;
+    margin: 0 auto;
+    padding: 34px 28px 80px;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    overflow-y: auto;
+    align-items: center;
+    gap: 16px;
+    overflow: hidden;
 }
 
 #tela3 .aniv-header {
     text-align: center;
-    margin: 26px 0 28px;
+    margin: 0;
+    flex-shrink: 0;
 }
 
 #tela3 .aniv-header h1 {
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 800;
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    margin: 0 0 10px;
+    font-size: clamp(1.7rem, 3.6vw, 2.9rem);
+    margin: 0 0 4px;
     letter-spacing: -.01em;
     background: linear-gradient(180deg, #FFF0BD, var(--aniv-gold) 70%, #D9A02B);
     -webkit-background-clip: text;
@@ -553,30 +590,50 @@ html, body {
 #tela3 .aniv-header p {
     margin: 0;
     color: var(--aniv-mut);
-    font-size: 1.1rem;
+    font-size: clamp(0.9rem, 1.25vw, 1.15rem);
 }
 
 #tela3 .aniv-grid {
+    --card-scale: 1;
+    --foto-size: 160px;
+    --gap-grid: 24px;
+    --card-pad-top: 32px;
+    --card-pad-x: 20px;
+    --card-pad-bot: 22px;
+    --nome-size: 1.3rem;
+    --data-size: 1rem;
+    --card-basis: 265px;
+
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 28px;
+    align-content: center;
+    align-items: stretch;
+    gap: var(--gap-grid);
+    width: 100%;
+    min-height: 0;
+    padding: 4px 0;
 }
 
 #tela3 .aniv-card {
     position: relative;
-    flex: 0 1 275px;
+    flex: 0 1 calc(var(--card-basis) * var(--card-scale));
+    max-width: 100%;
     text-align: center;
-    padding: 38px 22px 28px;
-    border-radius: 22px;
+    padding: var(--card-pad-top) var(--card-pad-x) var(--card-pad-bot);
+    border-radius: calc(20px * max(0.75, var(--card-scale)));
     background: linear-gradient(180deg, #143069, var(--aniv-surf));
     border: 1px solid #3A5CAD;
     box-shadow: 0 10px 30px rgba(2, 8, 28, .45);
     transition: transform .2s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 #tela3 .aniv-card:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
 }
 
 #tela3 .aniv-card::before {
@@ -585,18 +642,19 @@ html, body {
     top: -1px;
     left: 14px;
     right: 14px;
-    height: 15px;
+    height: calc(14px * max(0.7, var(--card-scale)));
     background: radial-gradient(circle at 11px 0, var(--aniv-snow) 10px, transparent 11px) 0 0/22px 15px repeat-x;
 }
 
 #tela3 .aniv-ph {
     position: relative;
-    width: 170px;
-    height: 170px;
-    margin: 0 auto 18px;
+    width: var(--foto-size);
+    height: var(--foto-size);
+    margin: 0 auto calc(14px * max(0.65, var(--card-scale)));
     border-radius: 50%;
-    padding: 5px;
+    padding: calc(4px + 1px * var(--card-scale));
     background: conic-gradient(#E5484D, var(--aniv-gold), #3DBE8B, #E5484D);
+    flex-shrink: 0;
 }
 
 #tela3 .aniv-ph img {
@@ -605,16 +663,16 @@ html, body {
     object-fit: cover;
     border-radius: 50%;
     display: block;
-    border: 4px solid var(--aniv-surf);
+    border: calc(3px + 1px * var(--card-scale)) solid var(--aniv-surf);
     background-color: #222;
 }
 
 #tela3 .aniv-ph::after {
     content: '\1F381';
     position: absolute;
-    right: -8px;
-    top: -6px;
-    font-size: 2rem;
+    right: calc(-8px * max(0.65, var(--card-scale)));
+    top: calc(-6px * max(0.65, var(--card-scale)));
+    font-size: calc(1.85rem * var(--card-scale));
     animation: anivPop 1.8s ease-in-out infinite;
 }
 
@@ -625,21 +683,22 @@ html, body {
 
 #tela3 .aniv-card h2 {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 1.35rem;
+    font-size: var(--nome-size);
     line-height: 1.2;
-    margin: 0 0 12px;
+    margin: 0 0 calc(10px * max(0.6, var(--card-scale)));
     color: var(--aniv-tx);
+    word-break: break-word;
 }
 
 #tela3 .aniv-d {
     display: inline-block;
     margin: 0;
-    padding: 4px 14px;
+    padding: calc(4px * max(0.65, var(--card-scale))) calc(13px * max(0.7, var(--card-scale)));
     border: 1px solid var(--aniv-gold);
     border-radius: 99px;
     color: var(--aniv-gold);
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: var(--data-size);
 }
 
 #tela3 .aniv-d::before {
@@ -658,26 +717,27 @@ html, body {
 
 #tela3 .aniv-footer {
     text-align: center;
-    margin: 32px auto 0;
-    max-width: 640px;
+    margin: 4px auto 0;
+    max-width: 780px;
     font-family: 'Fraunces', Georgia, serif;
     font-weight: 600;
-    font-size: clamp(1.1rem, 2.5vw, 1.5rem);
-    line-height: 1.4;
+    font-size: clamp(0.95rem, 1.55vw, 1.25rem);
+    line-height: 1.3;
     color: var(--aniv-tx);
+    flex-shrink: 0;
 }
 
 #tela3 .aniv-footer::before {
     content: '\1F384 \2728 \1F381';
-    display: block;
-    font-size: 1.7rem;
-    margin-bottom: 8px;
+    display: inline-block;
+    font-size: 1.15em;
+    margin-right: 8px;
     animation: anivBob 1.8s ease-in-out infinite;
 }
 
 @keyframes anivBob {
     0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
+    50% { transform: translateY(-5px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -685,7 +745,8 @@ html, body {
         animation: none !important;
         transition: none !important;
     }
-    #tela3 .aniv-snow {
+    #tela3 .aniv-snow,
+    #tela3 .aniv-balloons {
         display: none;
     }
 }
@@ -962,10 +1023,11 @@ html, body {
         <div class="aniv-drift" aria-hidden="true"></div>
         <div class="aniv-lights" id="anivLights" aria-hidden="true"></div>
         <div class="aniv-snow" id="anivSnow" aria-hidden="true"></div>
+        <div class="aniv-balloons" id="anivBalloons" aria-hidden="true"></div>
 
         <main class="aniv-main">
             <header class="aniv-header">
-                <h1><span class="e">🎄</span> Aniversariantes do mês <span class="e">✨</span></h1>
+                <h1><span class="e" id="anivIconeEsq">🎈</span> Aniversariantes do mês <span class="e">✨</span></h1>
                 <p id="anivSubtituloMes">Um brinde a quem faz o nosso ano!</p>
             </header>
 
@@ -998,20 +1060,20 @@ const dadosEntrada = [
     {
         "faixa": "60 dias",
         "meta": 3600,
-        "realizado": 353,
-        "projecao": 3575
+        "realizado": 555,
+        "projecao": 3591
     },
     {
         "faixa": "90 dias",
         "meta": 2600,
-        "realizado": 112,
-        "projecao": 2318
+        "realizado": 255,
+        "projecao": 2398
     },
     {
         "faixa": "120 dias",
         "meta": 1200,
-        "realizado": 150,
-        "projecao": 1242
+        "realizado": 176,
+        "projecao": 1222
     }
 ];
 const imagensBrindes = [
@@ -1466,13 +1528,22 @@ function montarCenarioTela3() {
     const R = Math.random;
     const L = document.getElementById('anivLights');
     const S = document.getElementById('anivSnow');
+    const B = document.getElementById('anivBalloons');
     const SKY = document.getElementById('anivSky');
+    const iconeEsq = document.getElementById('anivIconeEsq');
+    const mesAtual = new Date().getMonth();
+    const ehDezembro = mesAtual === 11;
 
-    if (!L || !S || !SKY) return;
+    if (!L || !S || !B || !SKY) return;
 
     L.innerHTML = '';
     S.innerHTML = '';
+    B.innerHTML = '';
     SKY.innerHTML = '';
+
+    if (iconeEsq) {
+        iconeEsq.textContent = ehDezembro ? '🎄' : '🎈';
+    }
 
     let k = 0;
     const n = Math.max(2, Math.round((window.innerWidth || 1280) / 280));
@@ -1486,7 +1557,7 @@ function montarCenarioTela3() {
         [.14, .38, .62, .86].forEach(function(t) {
             const b = document.createElement('i');
             b.style.left = (t * 100) + '%';
-            b.style.top = (44 * Math.sqrt(1 - Math.pow(2 * t - 1, 2))) + 'px';
+            b.style.top = (40 * Math.sqrt(1 - Math.pow(2 * t - 1, 2))) + 'px';
             b.style.setProperty('--c', pal[k % 4]);
             b.style.animationDelay = (-(k % 4) * .6) + 's';
             k++;
@@ -1502,11 +1573,22 @@ function montarCenarioTela3() {
         SKY.appendChild(e);
     }
 
-    for (let i = 0; i < 55; i++) {
-        const e = document.createElement('i');
-        const f = 3 + R() * 5;
-        e.style.cssText = 'left:' + R() * 100 + '%;width:' + f + 'px;height:' + f + 'px;opacity:' + (.5 + R() * .5) + ';--x:' + ((R() - .5) * 70) + 'px;animation-duration:' + (9 + R() * 10) + 's;animation-delay:' + (-R() * 18) + 's';
-        S.appendChild(e);
+    if (ehDezembro) {
+        for (let i = 0; i < 55; i++) {
+            const e = document.createElement('i');
+            const f = 3 + R() * 5;
+            e.style.cssText = 'left:' + R() * 100 + '%;width:' + f + 'px;height:' + f + 'px;opacity:' + (.5 + R() * .5) + ';--x:' + ((R() - .5) * 70) + 'px;animation-duration:' + (9 + R() * 10) + 's;animation-delay:' + (-R() * 18) + 's';
+            S.appendChild(e);
+        }
+    } else {
+        for (let i = 0; i < 22; i++) {
+            const bx = document.createElement('div');
+            const w = 32 + R() * 22;
+            const h = w * 1.28;
+            bx.className = 'aniv-balloon';
+            bx.style.cssText = 'left:' + (4 + R() * 92) + '%;--w:' + w + 'px;--h:' + h + 'px;--bc:' + pal[i % pal.length] + ';--x:' + ((R() - .5) * 80) + 'px;animation-duration:' + (8 + R() * 8) + 's;animation-delay:' + (-R() * 14) + 's';
+            B.appendChild(bx);
+        }
     }
 }
 
@@ -1519,6 +1601,36 @@ function formatarDataPorExtenso(diaMes) {
         "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"
     ];
     return `${diaNum} de ${meses[mesIndex] || partes[1]}`;
+}
+
+function aplicarEscalaAniversariantes(grid, qtd) {
+    let escala = 1;
+    if (qtd <= 1) escala = 1.45;
+    else if (qtd === 2) escala = 1.24;
+    else if (qtd <= 4) escala = 1.06;
+    else if (qtd <= 6) escala = 0.92;
+    else if (qtd <= 9) escala = 0.78;
+    else escala = 0.66;
+
+    const fotoBase = 160 * escala;
+    const fotoLimitada = Math.max(105, Math.min(255, fotoBase));
+    const cardBasis = Math.max(195, Math.min(410, 265 * escala));
+    const gapGrid = Math.max(12, Math.min(34, Math.round(24 * escala)));
+    const padTop = Math.max(18, Math.min(46, Math.round(32 * escala)));
+    const padX = Math.max(12, Math.min(30, Math.round(20 * escala)));
+    const padBot = Math.max(14, Math.min(32, Math.round(22 * escala)));
+    const nomeSize = Math.max(0.98, Math.min(1.85, 1.3 * escala)).toFixed(2) + "rem";
+    const dataSize = Math.max(0.82, Math.min(1.35, 1.0 * escala)).toFixed(2) + "rem";
+
+    grid.style.setProperty("--card-scale", escala.toFixed(2));
+    grid.style.setProperty("--foto-size", `${Math.round(fotoLimitada)}px`);
+    grid.style.setProperty("--card-basis", `${Math.round(cardBasis)}px`);
+    grid.style.setProperty("--gap-grid", `${gapGrid}px`);
+    grid.style.setProperty("--card-pad-top", `${padTop}px`);
+    grid.style.setProperty("--card-pad-x", `${padX}px`);
+    grid.style.setProperty("--card-pad-bot", `${padBot}px`);
+    grid.style.setProperty("--nome-size", nomeSize);
+    grid.style.setProperty("--data-size", dataSize);
 }
 
 function montarAniversariantes() {
@@ -1542,6 +1654,8 @@ function montarAniversariantes() {
     });
 
     doMes.sort((a, b) => parseInt(a.dia.split("/")[0], 10) - parseInt(b.dia.split("/")[0], 10));
+
+    aplicarEscalaAniversariantes(grid, doMes.length);
 
     if (doMes.length === 0) {
         grid.innerHTML = `<div class="aniv-vazio">Nenhum aniversariante neste mês.</div>`;
