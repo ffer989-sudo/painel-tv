@@ -1173,20 +1173,20 @@ const dadosEntrada = [
     {
         "faixa": "60 dias",
         "meta": 3600,
-        "realizado": 756,
-        "projecao": 3577
+        "realizado": 768,
+        "projecao": 3586
     },
     {
         "faixa": "90 dias",
         "meta": 2600,
-        "realizado": 377,
-        "projecao": 2455
+        "realizado": 390,
+        "projecao": 2468
     },
     {
         "faixa": "120 dias",
         "meta": 1200,
-        "realizado": 245,
-        "projecao": 1243
+        "realizado": 266,
+        "projecao": 1264
     }
 ];
 const imagensBrindes = [
@@ -1578,7 +1578,10 @@ function configurarTemaAutomaticoMes() {
     rodape.innerText = temaAtual.rodapeTexto;
     rodape.style.background = temaAtual.corRodapeBg;
     rodape.style.border = `1px solid ${temaAtual.corRodapeBrd}`;
-    rodape.style.color = temaAtual.corRodapeTxt;
+    const mTxt = /^#([0-9a-f]{6})$/i.exec(temaAtual.corRodapeTxt);
+    const nTxt = mTxt ? parseInt(mTxt[1], 16) : 0xffffff;
+    const txtLegivel = luminancia((nTxt >> 16) & 255, (nTxt >> 8) & 255, nTxt & 255) < 0.45;
+    rodape.style.color = txtLegivel ? "#ffffff" : temaAtual.corRodapeTxt;
 }
 
 /* =========================================================================
