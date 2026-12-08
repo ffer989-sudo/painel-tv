@@ -236,7 +236,20 @@ html, body {
 }
 
 .card-header .meta-badge strong {
-    color: var(--branco);
+    display: inline-block;
+    margin-left: 0.3em;
+    color: var(--vermelho);
+    font-weight: 900;
+    animation: metaPulsar 1.6s ease-in-out infinite;
+}
+
+@keyframes metaPulsar {
+    0%, 100% { transform: scale(1); text-shadow: 0 0 6px rgba(230, 57, 70, 0.35); }
+    50% { transform: scale(1.12); text-shadow: 0 0 18px rgba(230, 57, 70, 0.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card-header .meta-badge strong { animation: none; }
 }
 
 .metricas-grid {
