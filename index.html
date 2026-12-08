@@ -229,9 +229,9 @@ html, body {
 
 .card-header .meta-badge {
     background: rgba(255,255,255,0.06);
-    padding: 6px 14px;
-    border-radius: 12px;
-    font-size: clamp(12px, 1vw, 16px);
+    padding: 8px 18px;
+    border-radius: 14px;
+    font-size: clamp(18px, 1.5vw, 28px);
     color: var(--cinza-texto);
 }
 
@@ -254,7 +254,7 @@ html, body {
 }
 
 .metrica-box .rotulo {
-    font-size: clamp(11px, 0.85vw, 14px);
+    font-size: clamp(13px, 1.05vw, 19px);
     color: var(--cinza-texto);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -267,7 +267,7 @@ html, body {
 }
 
 .metrica-box .pct {
-    font-size: clamp(12px, 0.9vw, 16px);
+    font-size: clamp(15px, 1.25vw, 22px);
     font-weight: bold;
     margin-top: 4px;
 }
@@ -283,7 +283,7 @@ html, body {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    font-size: clamp(12px, 0.95vw, 15px);
+    font-size: clamp(15px, 1.2vw, 22px);
     font-weight: bold;
     margin-bottom: 6px;
 }
@@ -332,7 +332,7 @@ html, body {
     background: rgba(255,255,255,0.03);
     padding: 12px 14px;
     border-radius: 12px;
-    font-size: clamp(12px, 0.95vw, 15px);
+    font-size: clamp(14px, 1.2vw, 22px);
     font-weight: 600;
 }
 
@@ -1181,14 +1181,16 @@ html, body {
 }
 
 .dz-stat.alvo {
+    position: relative;
+    z-index: 2;
     border-color: var(--amarelo);
     box-shadow: 0 0 34px rgba(255, 183, 3, 0.35);
-    animation: dzAlvo 2.6s ease-in-out infinite;
+    animation: dzAlvo 1.8s ease-in-out infinite;
 }
 
 @keyframes dzAlvo {
-    0%, 100% { box-shadow: 0 0 20px rgba(255, 183, 3, 0.25); }
-    50% { box-shadow: 0 0 44px rgba(255, 183, 3, 0.6); }
+    0%, 100% { transform: scale(1); box-shadow: 0 0 20px rgba(255, 183, 3, 0.25); }
+    50% { transform: scale(1.07); box-shadow: 0 0 52px rgba(255, 183, 3, 0.7); }
 }
 
 .dz-progresso {
@@ -1463,7 +1465,8 @@ html, body {
                 </div>
             </div>
 
-            <div class="dz-nota">Contamos com o foco de todos!</b></div>
+            <div class="dz-nota">Contamos com o foco de todos!</div>
+
         </div>
     </div>
 
