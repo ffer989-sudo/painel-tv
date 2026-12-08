@@ -1076,6 +1076,279 @@ html, body {
     z-index: 9999;
 }
 .fullscreen-button:hover { background: rgba(255,255,255,0.2); }
+
+/* =========================================================================
+   TELA: DESAFIO ADICIONAL DE DEZEMBRO (aparece logo após a tela 1)
+   ========================================================================= */
+#telaDesafioDez {
+    background:
+        radial-gradient(ellipse 60% 45% at 85% 0%, rgba(230, 57, 70, 0.28) 0%, transparent 70%),
+        radial-gradient(ellipse 55% 40% at 0% 100%, rgba(255, 183, 3, 0.16) 0%, transparent 70%),
+        var(--azul-escuro);
+}
+
+.dz-wrap {
+    width: min(1760px, 100%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.2vh;
+}
+
+.dz-topo { text-align: center; }
+
+.dz-selo {
+    display: inline-block;
+    padding: 0.8vh 1.8vw;
+    border-radius: 50px;
+    background: var(--vermelho);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: clamp(13px, 1.15vw, 21px);
+    box-shadow: 0 0 28px rgba(230, 57, 70, 0.55);
+    animation: dzSelo 2.4s ease-in-out infinite;
+}
+
+@keyframes dzSelo {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.dz-titulo {
+    margin: 1.6vh 0 0;
+    font-size: clamp(26px, 3.3vw, 58px);
+    line-height: 1.1;
+    font-weight: 800;
+    color: var(--branco);
+}
+
+.dz-titulo .dz-meta { color: var(--cyan); }
+.dz-titulo .dz-alvo { color: var(--amarelo); text-shadow: 0 0 26px rgba(255, 183, 3, 0.5); }
+
+.dz-sub {
+    margin: 0.6vh 0 0;
+    font-size: clamp(15px, 1.5vw, 27px);
+    color: var(--cinza-texto);
+    font-weight: 600;
+}
+
+.dz-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2vw;
+}
+
+.dz-stat {
+    background: var(--azul-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 1.8vh 1.2vw;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.dz-stat::before {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 5px;
+    background: var(--cor, var(--azul-destaque));
+}
+
+.dz-stat .rot {
+    font-size: clamp(12px, 1.05vw, 19px);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cinza-texto);
+}
+
+.dz-stat .num {
+    font-size: clamp(34px, 4.2vw, 74px);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--cor, var(--branco));
+}
+
+.dz-stat .det {
+    font-size: clamp(12px, 1.05vw, 19px);
+    color: var(--branco);
+    opacity: 0.85;
+}
+
+.dz-stat.alvo {
+    border-color: var(--amarelo);
+    box-shadow: 0 0 34px rgba(255, 183, 3, 0.35);
+    animation: dzAlvo 2.6s ease-in-out infinite;
+}
+
+@keyframes dzAlvo {
+    0%, 100% { box-shadow: 0 0 20px rgba(255, 183, 3, 0.25); }
+    50% { box-shadow: 0 0 44px rgba(255, 183, 3, 0.6); }
+}
+
+.dz-progresso {
+    position: relative;
+    padding: 3.6vh 0.5vw 3.4vh;
+}
+
+.dz-trilho {
+    height: clamp(22px, 3vh, 36px);
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.dz-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    border-radius: 30px 0 0 30px;
+    background: linear-gradient(90deg, var(--azul-destaque), var(--cyan));
+    opacity: 0.45;
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
+}
+
+.dz-real {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 0;
+    border-radius: 30px 0 0 30px;
+    background: linear-gradient(90deg, var(--azul-destaque), var(--cyan));
+    transition: width 2s cubic-bezier(0.4, 0, 0.2, 1) 0.6s;
+}
+
+.dz-falta {
+    position: absolute;
+    top: 0; bottom: 0;
+    left: var(--proj, 73.2%);
+    right: 0;
+    background: repeating-linear-gradient(-45deg, rgba(255, 183, 3, 0.85) 0 12px, rgba(255, 183, 3, 0.35) 12px 24px);
+    opacity: 0;
+    transition: opacity 1s ease 2.4s;
+}
+
+#telaDesafioDez.ativa .dz-fill { width: var(--proj, 73.2%); }
+#telaDesafioDez.ativa .dz-real { width: var(--real, 0%); }
+#telaDesafioDez.ativa .dz-falta { opacity: 1; }
+
+.dz-marca {
+    position: absolute;
+    font-size: clamp(12px, 1.1vw, 20px);
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.dz-marca.cima { top: 0.2vh; transform: translateX(-50%); color: var(--branco); }
+.dz-marca.baixo { bottom: 0.2vh; transform: translateX(-50%); color: var(--cyan); }
+.dz-marca.fim { right: 0; transform: none; color: var(--amarelo); }
+
+.dz-tick {
+    position: absolute;
+    top: 3.2vh;
+    width: 3px;
+    height: calc(clamp(22px, 3vh, 36px) + 0.8vh);
+    background: #fff;
+    transform: translateX(-50%);
+}
+
+.dz-baixo {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 1.6vw;
+    align-items: stretch;
+}
+
+.dz-premios { display: flex; flex-direction: column; gap: 1.4vh; }
+
+.dz-premio {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 1.2vw;
+    background: var(--azul-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-left: 6px solid var(--cor, var(--cyan));
+    border-radius: 16px;
+    padding: 1.4vh 1.4vw;
+}
+
+.dz-premio .ico {
+    flex: 0 0 auto;
+    width: clamp(54px, 5vw, 92px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(28px, 2.8vw, 50px);
+    background: rgba(255, 255, 255, 0.08);
+    border: 2px solid var(--cor, var(--cyan));
+}
+
+.dz-premio h3 {
+    margin: 0;
+    font-size: clamp(17px, 1.7vw, 31px);
+    font-weight: 800;
+    color: var(--cor, var(--cyan));
+    line-height: 1.15;
+}
+
+.dz-premio p {
+    margin: 0.4vh 0 0;
+    font-size: clamp(13px, 1.2vw, 22px);
+    color: var(--branco);
+    line-height: 1.35;
+}
+
+.dz-tabela-box {
+    background: var(--azul-card);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.4vh 1.2vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.dz-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(14px, 1.3vw, 24px);
+    text-align: center;
+}
+
+.dz-tabela th {
+    background: var(--vermelho);
+    color: #fff;
+    padding: 1.1vh 0.4vw;
+    font-weight: 800;
+}
+
+.dz-tabela th:first-child { background: transparent; color: var(--branco); text-align: left; padding-left: 0.2vw; }
+.dz-tabela td { padding: 1.2vh 0.4vw; border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.dz-tabela td:first-child { text-align: left; color: var(--cinza-texto); font-weight: 600; padding-left: 0.2vw; }
+.dz-tabela tr.extra td { border-bottom: none; font-weight: 800; }
+.dz-tabela tr.extra td:first-child { color: var(--branco); }
+.dz-tabela td.hl { color: var(--amarelo); font-size: 1.25em; font-weight: 900; text-shadow: 0 0 16px rgba(255, 183, 3, 0.5); }
+
+.dz-nota {
+    text-align: center;
+    font-size: clamp(13px, 1.2vw, 22px);
+    color: var(--cinza-texto);
+}
+
+.dz-nota b { color: var(--branco); }
+
+@media (prefers-reduced-motion: reduce) {
+    .dz-selo, .dz-stat.alvo { animation: none; }
+}
+
 </style>
 </head>
 
@@ -1110,6 +1383,87 @@ html, body {
 
         <div class="rodape-tv">
             Atualizado automaticamente • <span id="ultimaAtualizacao"></span>
+        </div>
+    </div>
+
+    <!-- TELA 1B: DESAFIO ADICIONAL DE DEZEMBRO -->
+    <div class="tela" id="telaDesafioDez">
+        <div class="dz-wrap">
+            <div class="dz-topo">
+                <span class="dz-selo">⚡ Desafio adicional · Dezembro</span>
+                <h2 class="dz-titulo">A meta continua <span class="dz-meta" id="dzTituloMeta">1.200</span>, mas nosso alvo agora é <span class="dz-alvo" id="dzTituloAlvo">1.700</span></h2>
+                <p class="dz-sub">recuperações até 31/12</p>
+            </div>
+
+            <div class="dz-stats">
+                <div class="dz-stat" style="--cor: var(--cinza-texto)">
+                    <div class="rot">Meta</div>
+                    <div class="num" id="dzMetaNum">1.200</div>
+                    <div class="det" id="dzMetaDet">continua valendo</div>
+                </div>
+                <div class="dz-stat alvo" style="--cor: var(--amarelo)">
+                    <div class="rot">🎯 Novo alvo</div>
+                    <div class="num" id="dzAlvoNum">1.700</div>
+                    <div class="det">até 31/12</div>
+                </div>
+                <div class="dz-stat" style="--cor: var(--cyan)">
+                    <div class="rot">Projeção hoje</div>
+                    <div class="num" id="dzProjNum">1.245</div>
+                    <div class="det" id="dzProjDet">já acima da meta</div>
+                </div>
+                <div class="dz-stat" id="dzFaltaBox" style="--cor: var(--vermelho)">
+                    <div class="rot" id="dzFaltaRot">Faltam</div>
+                    <div class="num" id="dzFaltaNum">455</div>
+                    <div class="det" id="dzFaltaDet">≈ 28 extras por dia · 16 dias úteis</div>
+                </div>
+            </div>
+
+            <div class="dz-progresso" id="dzProgresso">
+                <div class="dz-marca cima" id="dzMarcaMeta" style="left: 70.6%">Meta 1.200</div>
+                <div class="dz-trilho">
+                    <div class="dz-fill"></div>
+                    <div class="dz-real"></div>
+                    <div class="dz-falta"></div>
+                </div>
+                <div class="dz-tick" id="dzTick" style="left: 70.6%"></div>
+                <div class="dz-marca baixo" id="dzMarcaProj" style="left: 73.2%">Projeção: 1.245</div>
+                <div class="dz-marca baixo" id="dzMarcaReal" style="left: 14%; color: var(--branco)">Realizado: 245</div>
+                <div class="dz-marca baixo fim" id="dzMarcaAlvo">🎯 1.700</div>
+            </div>
+
+            <div class="dz-baixo">
+                <div class="dz-premios">
+                    <div class="dz-premio" style="--cor: var(--cyan)">
+                        <div class="ico">🌴</div>
+                        <div>
+                            <h3>Folga no dia 04/01 para todo o time</h3>
+                            <p>Se batermos as 1.700 recuperações até 31/12.</p>
+                        </div>
+                    </div>
+                    <div class="dz-premio" style="--cor: var(--amarelo)">
+                        <div class="ico">🏷️</div>
+                        <div>
+                            <h3>85% de desconto na faixa de 120 dias</h3>
+                            <p>Exclusivo para a faixa de 120 dias, válido apenas em dezembro.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dz-tabela-box">
+                    <table class="dz-tabela">
+                        <thead>
+                            <tr><th>Desafio dez/26</th><th>120D</th><th>90D</th><th>60D</th><th>Total</th><th>TT D.U</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Meta Coletiva</td><td id="dzC120">1.200</td><td id="dzC90">2.600</td><td id="dzC60">3.600</td><td id="dzCTot">7.400</td><td id="dzCTT">343</td></tr>
+                            <tr><td>Meta Individual</td><td id="dzI120">75</td><td id="dzI90">163</td><td id="dzI60">225</td><td id="dzITot">463</td><td id="dzITT">21</td></tr>
+                            <tr class="extra"><td>Desafio Extra</td><td class="hl" id="dzExtra">1.700</td><td></td><td></td><td></td><td></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="dz-nota">Contamos com o foco de todos! Dúvidas ou sugestões: <b>fale com a liderança no privado.</b></div>
         </div>
     </div>
 
@@ -1591,6 +1945,7 @@ const TEMPO_PADRAO = 20;
 
 const temposTelas = {
     "tela1": 40,
+    "telaDesafioDez": 25,
     "tela2": 05,
     "tela3": 20,
     "telaTemaMes": 20,
@@ -1860,9 +2215,105 @@ setInterval(() => {
     window.location.reload(true);
 }, 60 * 60 * 1000);
 
+/* =========================================================================
+   DESAFIO ADICIONAL DE DEZEMBRO (usa os dados da faixa 120 dias da tela 1)
+   Ajuste aqui o alvo e os números que NÃO vêm da planilha.
+   ========================================================================= */
+const DESAFIO_DEZ = {
+    alvo: 1700,
+    inicio: new Date(2026, 11, 1),
+    fim: new Date(2026, 11, 31, 23, 59, 59),
+    feriados: ["2026-12-25"],
+    individual: { "120": 75, "90": 163, "60": 225, total: 463 },
+    ttdu: { coletiva: 343, individual: 21 }
+};
+
+function diasUteisAteFimDeDezembro() {
+    const hoje = new Date();
+    let n = 0;
+    for (let d = hoje.getDate() + 1; d <= 31; d++) {
+        const dia = new Date(2026, 11, d);
+        const iso = "2026-12-" + String(d).padStart(2, "0");
+        if (dia.getDay() !== 0 && dia.getDay() !== 6 && !DESAFIO_DEZ.feriados.includes(iso)) n++;
+    }
+    return n;
+}
+
+function renderizarDesafioDez() {
+    const tela = document.getElementById("telaDesafioDez");
+    if (!tela) return;
+
+    // Só aparece durante dezembro/2026.
+    const agora = new Date();
+    if (agora < DESAFIO_DEZ.inicio || agora > DESAFIO_DEZ.fim) { tela.remove(); return; }
+
+    const dados = (typeof dadosEntrada !== "undefined" && dadosEntrada.length > 0) ? dadosEntrada : dadosEntradaPadrao;
+    const f120 = dados.find(i => /120/.test(i.faixa));
+    if (!f120) { tela.remove(); return; }
+    const f90 = dados.find(i => /90/.test(i.faixa));
+    const f60 = dados.find(i => /60/.test(i.faixa));
+
+    const alvo = DESAFIO_DEZ.alvo;
+    const meta = f120.meta, real = f120.realizado, proj = f120.projecao;
+    const falta = Math.max(0, alvo - proj);
+    const dias = diasUteisAteFimDeDezembro();
+    const extras = dias > 0 ? Math.round(falta / dias) : falta;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    const pct = v => Math.max(0, Math.min(100, (v / alvo) * 100));
+
+    set("dzTituloMeta", fmt(meta));
+    set("dzTituloAlvo", fmt(alvo));
+    set("dzMetaNum", fmt(meta));
+    set("dzMetaDet", "realizado: " + fmt(real));
+    set("dzAlvoNum", fmt(alvo));
+    set("dzProjNum", fmt(proj));
+    set("dzProjDet", proj >= meta ? "já acima da meta" : "faltam " + fmt(meta - proj) + " para a meta");
+
+    const faltaBox = document.getElementById("dzFaltaBox");
+    if (falta > 0) {
+        set("dzFaltaNum", fmt(falta));
+        set("dzFaltaDet", "≈ " + fmt(extras) + " extras por dia · " + dias + " dias úteis");
+    } else {
+        set("dzFaltaRot", "Alvo");
+        set("dzFaltaNum", "🎉");
+        set("dzFaltaDet", "projeção já alcança as " + fmt(alvo));
+        if (faltaBox) faltaBox.style.setProperty("--cor", "var(--verde)");
+    }
+
+    const prog = document.getElementById("dzProgresso");
+    prog.style.setProperty("--proj", pct(proj) + "%");
+    prog.style.setProperty("--real", pct(real) + "%");
+    document.getElementById("dzTick").style.left = pct(meta) + "%";
+    const mMeta = document.getElementById("dzMarcaMeta");
+    mMeta.style.left = pct(meta) + "%";
+    mMeta.textContent = "Meta " + fmt(meta);
+    const mProj = document.getElementById("dzMarcaProj");
+    mProj.style.left = Math.min(pct(proj), 92) + "%";
+    mProj.textContent = "Projeção: " + fmt(proj);
+    const mReal = document.getElementById("dzMarcaReal");
+    mReal.style.left = Math.max(pct(real), 6) + "%";
+    mReal.textContent = "Realizado: " + fmt(real);
+    mReal.style.display = (pct(proj) - pct(real) < 16) ? "none" : "";
+    set("dzMarcaAlvo", "🎯 " + fmt(alvo));
+
+    const totalMeta = dados.reduce((a, i) => a + (Number(i.meta) || 0), 0);
+    set("dzC120", fmt(meta));
+    set("dzC90", f90 ? fmt(f90.meta) : "-");
+    set("dzC60", f60 ? fmt(f60.meta) : "-");
+    set("dzCTot", fmt(totalMeta));
+    set("dzCTT", fmt(DESAFIO_DEZ.ttdu.coletiva));
+    set("dzI120", fmt(DESAFIO_DEZ.individual["120"]));
+    set("dzI90", fmt(DESAFIO_DEZ.individual["90"]));
+    set("dzI60", fmt(DESAFIO_DEZ.individual["60"]));
+    set("dzITot", fmt(DESAFIO_DEZ.individual.total));
+    set("dzITT", fmt(DESAFIO_DEZ.ttdu.individual));
+    set("dzExtra", fmt(alvo));
+}
+
 function init() {
     atualizarData();
     renderizarTela1();
+    renderizarDesafioDez();
     montarCenarioTela3();
     montarAniversariantes();
     gerarTelasImagens();
