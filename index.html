@@ -1155,6 +1155,9 @@ html, body {
 }
 
 .dz-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     background: var(--azul-card);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 18px;
@@ -1192,6 +1195,20 @@ html, body {
     color: var(--branco);
     opacity: 0.85;
 }
+
+.dz-chip {
+    display: inline-block;
+    margin-top: 0.9vh;
+    padding: 0.5vh 0.9vw;
+    border-radius: 30px;
+    background: rgba(230, 57, 70, 0.18);
+    border: 1px solid var(--vermelho);
+    color: #fff;
+    font-size: clamp(12px, 1.05vw, 19px);
+    font-weight: 700;
+}
+
+.dz-chip b { color: var(--vermelho); font-weight: 900; }
 
 .dz-stat.alvo {
     position: relative;
@@ -1427,9 +1444,10 @@ html, body {
                     <div class="det" id="dzProjDet">já acima da meta</div>
                 </div>
                 <div class="dz-stat" id="dzFaltaBox" style="--cor: var(--vermelho)">
-                    <div class="rot" id="dzFaltaRot">Faltam</div>
+                    <div class="rot" id="dzFaltaRot">Faltam na projeção</div>
                     <div class="num" id="dzFaltaNum">455</div>
                     <div class="det" id="dzFaltaDet">≈ 28 extras por dia · 16 dias úteis</div>
+                    <div class="dz-chip" id="dzFaltaReal">No realizado: faltam <b>--</b></div>
                 </div>
             </div>
 
@@ -2306,10 +2324,19 @@ function renderizarDesafioDez() {
         set("dzFaltaNum", fmt(falta));
         set("dzFaltaDet", "≈ " + fmt(extras) + " extras por dia · " + dias + " dias úteis");
     } else {
-        set("dzFaltaRot", "Alvo");
+        set("dzFaltaRot", "Alvo na projeção");
         set("dzFaltaNum", "🎉");
         set("dzFaltaDet", "projeção já alcança as " + fmt(alvo));
         if (faltaBox) faltaBox.style.setProperty("--cor", "var(--verde)");
+    }
+
+    // Quanto falta olhando só para o que já foi REALIZADO (sem contar a projeção)
+    const faltaReal = Math.max(0, alvo - real);
+    const chipReal = document.getElementById("dzFaltaReal");
+    if (chipReal) {
+        chipReal.innerHTML = faltaReal > 0
+            ? "No realizado (" + fmt(real) + "): faltam <b>" + fmt(faltaReal) + "</b>"
+            : "Realizado já alcançou o alvo 🎉";
     }
 
     const prog = document.getElementById("dzProgresso");
